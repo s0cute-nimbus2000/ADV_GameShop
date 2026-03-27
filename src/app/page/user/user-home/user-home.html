@@ -22,30 +22,281 @@
 
 <div class="toolbar-card">
   <!-- Left: Cart -->
-  <div class="cart-info">
-    <i class="fas fa-cart-shopping"></i>
-    <span class="amount">0.00 ฿</span>
+ <div class="cart-info">
+  <div class="cart-icon-wrapper" (click)="openCartDialog()">
+  <i class="fas fa-cart-shopping"></i>
+  <span class="cart-badge" *ngIf="cartItems().length > 0">
+    {{ cartItems().length }}
+  </span>
+</div>
+
+  <span class="amount">ชำระเงิน : {{ totalCartPrice() }} THB</span>
+</div>
+
+<!-- 🔍 Search area -->
+<!-- Search -->
+<div class="search-area">
+  <input type="text" placeholder="ค้นหาเกม..." [(ngModel)]="searchText" />
+  <select [(ngModel)]="selectedType">
+    <option value="">ประเภทเกมทั้งหมด</option>
+    <option value="FPS">FPS</option>
+    <option value="RPG">RPG</option>
+    <option value="Dungeon">Dungeon</option>
+    <option value="Racing">Racing</option>
+    <option value="Moba">Moba</option>
+  </select>
+  <!-- ปุ่มค้นหา -->
+  <button class="search-btn" (click)="performSearch()">
+    <i class="fas fa-magnifying-glass"></i> ค้นหา
+  </button>
+  
+  <!-- ปุ่มล้าง -->
+  <button class="clear-btn" (click)="clearSearch()">
+    <i class="fas fa-eraser"></i> ล้าง
+  </button>
+</div>
+
+</div>
+</div>
+
+<div class="space-start">
+    <!-- ผลลัพธ์การค้นหา -->
+    <div *ngIf="isSearching()">
+      <h2>ผลการค้นหา</h2>
+      <div *ngIf="searchResults().length > 0; else noResults" >
+        <div class="games-grid">
+          <div *ngFor="let game of searchResults()" class="game-card">
+            <div class="game-image-wrapper" [routerLink]="['/user/game-detail', game.id]">
+            <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+            <div class="game-info-overlay">
+              <h4>{{ game.name }}</h4>
+              {{ game.type }}
+              <p>฿ {{ game.price }}</p>
+            </div>
+          </div>
+          <button *ngIf="!isGameOwned(game.id)"
+                  class="add-cart-btn"
+                  [class.selected]="isInCart(game)"
+                  (click)="toggleCart(game)">
+            <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+          </button>
+          <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+          </div>
+        </div>
+      </div>
+      <ng-template #noResults>
+        <p>❌ ไม่พบเกมที่ตรงกับคำค้นหา</p>
+      </ng-template>
+    </div>
+</div>
+
+<!-- 🎮 โหมดปกติ แยกประเภท -->
+<div *ngIf="!isSearching()">
+<div class="space-start">
+
+  <h2>Top 5 games best selling</h2>
+    <div class="games-grid" *ngIf="topGames().length > 0; else nogames" >
+        <div class="game-card" *ngFor="let game of topGames()">
+                <div class="game-image-wrapper" [routerLink]="['/user/game-detail', game.id]">
+            <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+            <div class="game-info-overlay" [routerLink]="['/user/game-detail', game.id]">
+              <h4>{{ game.name }}</h4>
+              <p>฿ {{ game.price }}</p>
+            </div>
+          </div>
+          <button *ngIf="!isGameOwned(game.id)"
+                  class="add-cart-btn"
+                  [class.selected]="isInCart(game)"
+                  (click)="toggleCart(game)">
+            <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+          </button>
+          <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+        </div>
+      </div>
+  <ng-template #nogames>ยังไม่มีเกมประเภทนี้วางขาย</ng-template>
+
+
+  <!-- FPS -->
+  <h2>FPS First-Person Shooter Games</h2>
+  <div class="games-grid" *ngIf="fpsGames().length > 0; else nogames">
+    <div class="game-card" *ngFor="let game of fpsGames()">
+            <div class="game-image-wrapper">
+        <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+        <div class="game-info-overlay" [routerLink]="['/user/game-detail', game.id]">
+          <h4>{{ game.name }}</h4>
+          <p>฿ {{ game.price }}</p>
+        </div>
+      </div>
+      <button *ngIf="!isGameOwned(game.id)"
+              class="add-cart-btn"
+              [class.selected]="isInCart(game)"
+              (click)="toggleCart(game)">
+        <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+      </button>
+      <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+    </div>
   </div>
+  <ng-template #nogames>ยังไม่มีเกมประเภทนี้วางขาย</ng-template>
 
-  <!-- Right: Search -->
-  <div class="search-area">
-    <input type="text" placeholder="ค้นหาเกม..." />
-    
-    <select>
-      <option value="">ประเภทเกมทั้งหมด</option>
-      <option value="action">Action</option>
-      <option value="rpg">RPG</option>
-      <option value="strategy">Strategy</option>
-      <option value="sport">Sport</option>
-    </select>
+    <!-- RPG -->
+    <h2>RPG Games</h2>
+    <div class="games-grid" *ngIf="rpgGames().length > 0; else nogames">
+      <div class="game-card" *ngFor="let game of rpgGames()">
+        <div class="game-image-wrapper">
+    <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+    <div class="game-info-overlay" [routerLink]="['/user/game-detail', game.id]">
+      <h4>{{ game.name }}</h4>
+      <p>฿ {{ game.price }}</p>
+    </div>
+  </div>
+  <button *ngIf="!isGameOwned(game.id)"
+          class="add-cart-btn"
+          [class.selected]="isInCart(game)"
+          (click)="toggleCart(game)">
+    <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+  </button>
+  <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
 
-    <button class="search-btn">
-      <i class="fas fa-search"></i>
-    </button>
+      </div>
+    </div>
 
-   
+    <!-- Racing -->
+    <h2>Racing Games</h2>
+    <div class="games-grid" *ngIf="racingGames().length > 0; else nogames">
+      <div class="game-card" *ngFor="let game of racingGames()">
+        <div class="game-image-wrapper" [routerLink]="['/user/game-detail', game.id]">
+    <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+    <div class="game-info-overlay">
+      <h4>{{ game.name }}</h4>
+      <p>฿ {{ game.price }}</p>
+    </div>
+  </div>
+  <button *ngIf="!isGameOwned(game.id)"
+          class="add-cart-btn"
+          [class.selected]="isInCart(game)"
+          (click)="toggleCart(game)">
+    <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+  </button>
+  <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+
+      </div>
+    </div>
+
+    <!-- Moba -->
+    <h2>Moba Games</h2>
+    <div class="games-grid" *ngIf="mobaGames().length > 0; else nogames">
+      <div class="game-card" *ngFor="let game of mobaGames()">
+        <div class="game-image-wrapper" [routerLink]="['/user/game-detail', game.id]">
+    <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+    <div class="game-info-overlay">
+      <h4>{{ game.name }}</h4>
+      <p>฿ {{ game.price }}</p>
+    </div>
+  </div>
+  <button *ngIf="!isGameOwned(game.id)"
+          class="add-cart-btn"
+          [class.selected]="isInCart(game)"
+          (click)="toggleCart(game)">
+    <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+  </button>
+  <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+
+      </div>
+    </div>
+
+    <!-- Dungeon -->
+    <h2>Dungeon Games</h2>
+    <div class="games-grid" *ngIf="dungeonGames().length > 0; else nogames">
+      <div class="game-card" *ngFor="let game of dungeonGames()">
+        <div class="game-image-wrapper" [routerLink]="['/user/game-detail', game.id]">
+    <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+    <div class="game-info-overlay">
+      <h4>{{ game.name }}</h4>
+      <p>฿ {{ game.price }}</p>
+    </div>
+  </div>
+  <button *ngIf="!isGameOwned(game.id)"
+          class="add-cart-btn"
+          [class.selected]="isInCart(game)"
+          (click)="toggleCart(game)">
+    <i class="fas" [ngClass]="{'fa-shopping-cart': !isInCart(game), 'fa-check': isInCart(game)}"></i>
+  </button>
+  <span class="owned-label" *ngIf="isGameOwned(game.id)">มีแล้ว</span>
+
+      </div>
+    </div>
   </div>
 </div>
-<br>
-<br>
-<div> ยังไม่มีเกมวางขายในขณะนี้</div>
+
+
+<!-- Dialog -->
+<div class="dialog-overlay" *ngIf="showCartDialog()">
+  <div class="dialog-box">
+    <div class="dialog-header">
+      <div class="cart-icon-wrapper">
+        <i class="fas fa-cart-shopping"></i>
+        <span class="cart-badge">{{ cartItems().length }}</span>
+      </div>
+      <h2>ชำระเงิน</h2>
+      
+      <button class="close-btn" (click)="closeCartDialog()">❌</button>
+    </div>
+
+    <!-- รายการเกม -->
+    <div class="cart-games">
+      <div *ngIf="cartItems().length > 0; else noItem"></div>
+      <div class="game-card-bin" *ngFor="let game of cartItems()">
+        <div class="game-image-wrapper">
+          <img [src]="game.imageUrl || 'https://via.placeholder.com/200x260?text=No+Image'" class="game-image" />
+          <div class="game-info-overlay">
+            <h4>{{ game.name }}</h4>
+            <p>฿ {{ game.price }}</p>
+          </div>
+        </div>
+        <button class="remove-cart-btn" (click)="removeFromCart(game)">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+    <ng-template #noItem>คุณยังไม่ได้เลือกเกม</ng-template>
+
+<!-- แสดงผลราคาหลังเลือก -->
+<div class="price-summary">
+ <div>ราคารวม: {{ totalCartPrice() | number:'1.2-2' }} THB</div>
+
+      <div class="discount-amount" *ngIf="selectedDiscount()">
+          ส่วนลด ({{ selectedDiscount().percent }}%): 
+        <span >-{{ discountAmount() | number:'1.2-2' }} THB</span>
+      </div>
+  
+
+  <div class="final-line">
+    ยอดที่ต้องชำระ: <span class="final-price">{{ finalPrice() | number:'1.2-2' }} THB</span>
+  </div>
+</div>
+    
+    <div class="dialog-actions" >
+        <!-- ส่วน dropdown สำหรับเลือกคูปอง -->
+      <div class="discount-dropdown">
+        <label>เลือกคูปองส่วนลด:</label>
+          <select [ngModel]="selectedDiscount()?.id" (ngModelChange)="onDiscountChange($event)">
+            <option value="">ไม่มีส่วนลด</option>
+              <option *ngFor="let d of discounts()" [value]="d.id">
+                {{ d.name }} - {{ d.percent }}%
+            </option>
+          </select>
+      </div>
+      <button class="confirm-btn" (click)="checkout()">ชำระเงิน</button>
+      <button class="cancel-btn" (click)="closeCartDialog()">ยกเลิก</button>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+
+

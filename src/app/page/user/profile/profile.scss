@@ -1,13 +1,14 @@
-// .user-home-contdainer {
-//   background: #f3f3f3;
-//   min-height: 100vh;
-//   display: flex;
-//   flex-direction: column;
-//   align-items: center;
-// }
+/* ===== Container หลัก ===== */
+.user-home-containerห {
+  background: #f3f3f3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
+/* ===== Logo bar ===== */
 .logo-bar {
-    
   width: 100%;
   height: 60px;
   background: #e6e6e6;
@@ -23,142 +24,392 @@
   border-radius: 4px;
   font-weight: 600;
 }
+
 .barmenu {
   margin-left: 10%;
   display: flex;
-  justify-content: flex-start; /* ชิดซ้ายหรือ center ตามต้องการ */
-  align-items: center;
-  gap: 50px; /* เว้นระยะห่างระหว่างเมนู */
-  flex-wrap: nowrap; /* ไม่ให้ wrap ลงบรรทัดใหม่ */
+  gap: 50px;
 }
 
 .item-bar {
   font-weight: 500;
   cursor: pointer;
   transition: color 0.3s;
-
-  &:hover {
-    color: #4caf50; /* เพิ่มเอฟเฟกต์ hover */
-  }
 }
 
+.item-bar:hover {
+  color: #4caf50;
+}
+
+/* ===== Profile page ===== */
 .profile-page {
   display: flex;
   justify-content: center;
   margin-top: 40px;
-
-  .profile-card {
-    background-color: #ffffff;
-    padding: 30px 40px;
-    border-radius: 16px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: flex-start;
-    gap: 30px;
-    max-width: 700px;
-    width: 100%;
-
-    .profile-pic-wrapper {
-      flex-shrink: 0;
-
-      .profile-pic {
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        background-color: #ccc; // ถ้ายังไม่มีรูป
-        background-size: cover;
-        background-position: center;
-      }
-    }
-
-    .profile-info {
-      flex: 1;
-
-      .info-item {
-        display: flex;
-        align-items: center;
-        margin-bottom: 15px;
-        gap: 10px;
-
-        .label {
-          font-weight: 500;
-          width: 80px;
-        }
-
-        .value {
-          flex: 1;
-        }
-
-        .edit-icon {
-          cursor: pointer;
-          color: #4caf50;
-          &:hover {
-            color: #388e3c;
-          }
-        }
-      }
-
-      hr {
-        margin: 20px 0;
-        border: 0;
-        border-top: 1px solid #eee;
-      }
-
-      .history {
-        h3 {
-          margin-bottom: 10px;
-        }
-        p {
-          color: #888;
-        }
-      }
-    }
-  }
 }
-.profile-upload {
+
+.profile-card {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   display: flex;
-  align-items: flex-start;
+  gap: 40px;
+  max-width: 800px;
+  width: 100%;
+  min-height: 400px;
+}
+
+/* ===== ส่วนซ้าย ===== */
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 200px;
+}
+
+/* Profile Pic */
+.profile-upload .profile-pic-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.profile-upload .profile-pic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background-color: #ccc;
+  background-size: cover;
+  background-position: center;
+}
+
+.camera-btn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border: 2px solid white;
+}
+
+.camera-btn input {
+  display: none;
+}
+
+.camera-icon {
+  color: white;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+/* Wallet */
+.wallet-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.wallet-icon {
+  width: 40px;
+  height: 40px;
+  background: #4caf50;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wallet-icon i {
+  color: white;
+  font-size: 20px;
+}
+
+.balance-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.balance-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Topup Button */
+.topup-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.topup-btn i {
+  font-size: 16px;
+}
+
+.topup-btn:hover {
+  background: #388e3c;
+}
+
+/* ===== ส่วนขวา ===== */
+.profile-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Profile Info */
+.profile-info .info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.profile-info .info-item .label {
+  font-weight: 500;
+  width: 80px;
+}
+
+.profile-info .info-item input[type="text"] {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  flex: 1;
+  margin-right: 10px;
+}
+
+/* Save / Cancel Buttons */
+.save-btn {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: #43a047;
+}
+
+.cancel-btnss {
+  background: #f44336;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.cancel-btnss:hover {
+  background: #d32f2f;
+}
+
+/* Email */
+.email-display {
+  color: #666;
+}
+
+/* Transaction History */
+.transaction-history .history-title {
+  color: #d32f2f;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.transaction-history .no-history {
+  color: #888;
+}
+
+.history-list {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-item .type.topup,
+.history-item .amount.topup {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.history-item .type.purchase,
+.history-item .amount.purchase {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.history-item .time {
+  font-size: 0.85rem;
+  color: #666;
+  margin-left: 10px;
+}
+
+/* ===== Dialog Overlay ===== */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialog-box {
+  background: #fff;
+  max-width: 800px;
+  width: 95%;
+  min-height: 380px;
+  border-radius: 20px;
+  padding: 40px 50px;
+  text-align: left;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+.dialog-title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #222;
+  font-weight: 700;
+  border-left: 5px solid #28a745;
+  padding-left: 15px;
+}
+
+/* Amount buttons */
+.amount-buttons {
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 25px;
+}
 
-  .profile-pic-wrapper {
-    position: relative;
-    width: 110px;
-    height: 110px;
+.amount-btn {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: 0.25s;
+}
 
-    .profile-pic {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 2px solid #ccc;
-      background-color: #cccccc;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-    }
+.amount-btn.selected {
+  background-color: #e74c3c;
+}
 
-    .camera-btn {
-      position: absolute;
-      bottom: 0px;  // ✅ ขยับลงนิดนึง
-      right: 0px;   // ✅ ขยับเข้ามุม
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: #4caf50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      border: 2px solid white;
+.amount-btn:hover {
+  transform: scale(1.07);
+}
 
-      input {
-        display: none;
-      }
+/* Amount input */
+.amount-input input {
+  width: 70%;
+  padding: 14px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  margin-bottom: 25px;
+}
 
-      .camera-icon {
-        color: white;
-        font-size: 16px;
-        pointer-events: none;
-      }
-    }
-  }
+.amount-input input:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 4px rgba(40,167,69,0.3);
+}
+
+/* Dialog actions */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.confirm-btn {
+  background-color: rgb(246,78,111);
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.confirm-btn:hover {
+  background-color: rgb(233,4,50);
+}
+
+.cancel-btn-dialog {
+  background-color: #ddd;
+  color: #333;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cancel-btn-dialog:hover {
+  background-color: #bbb;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.fa-spinner {
+  margin-right: 8px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

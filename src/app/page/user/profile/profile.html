@@ -2,14 +2,14 @@
   <div class="logo-bar">
     <div class="logo">Logo</div>
     <div class="barmenu">
-      <div class="item-bar">
-        <i class="fas fa-home" [routerLink]="['/user/home']"></i> Home
+      <div class="item-bar" [routerLink]="['/user/home']">
+        <i class="fas fa-home"></i> Home
       </div>
-      <div class="item-bar">
-        <i class="fas fa-user" [routerLink]="['/user/profile']"></i> Profile
+      <div class="item-bar" [routerLink]="['/user/profile']">
+        <i class="fas fa-user"></i> Profile
       </div>
-      <div class="item-bar">
-        <i class="fas fa-gamepad" [routerLink]="['/user/game-library']"></i> Game Library
+      <div class="item-bar" [routerLink]="['/user/game-library']">
+        <i class="fas fa-gamepad"></i> Game Library
       </div>
       <div class="item-bar" (click)="onLogout()">
         <i class="fas fa-sign-out-alt"></i> Logout
@@ -20,60 +20,204 @@
   <!-- 🧾 แผ่นโปรไฟล์ -->
   <div class="profile-page">
     <div class="profile-card">
+      <!-- 📸 ส่วนซ้าย: รูปโปรไฟล์และข้อมูลเงิน -->
+      <div class="profile-left">
+        <!-- รูปโปรไฟล์ -->
+        <div class="profile-upload">
+          <div class="profile-pic-wrapper">
+            <div
+              class="profile-pic"
+              [ngStyle]="{
+                'background-image': previewUrl()
+                  ? 'url(' + previewUrl() + ')'
+                  : 'none'
+              }"
+            ></div>
 
-      <!-- 📸 รูปโปรไฟล์ -->
-      <div class="profile-upload">
-        <div class="profile-pic-wrapper">
-          <div
-            class="profile-pic"
-            [ngStyle]="{
-              'background-image': previewUrl()
-                ? 'url(' + previewUrl() + ')'
-                : 'none'
-            }"
-          ></div>
-
-          <!-- ปุ่มกล้อง overlay -->
-          <label class="camera-btn">
-            <input type="file" (change)="onFileSelected($event)" accept="image/*" />
-            <span class="camera-icon">📷</span>
-          </label>
+            <!-- ปุ่มกล้อง overlay -->
+            <label class="camera-btn">
+              <input
+                type="file"
+                (change)="onFileSelected($event)"
+                accept="image/*"
+              />
+              <span class="camera-icon">📷</span>
+            </label>
+          </div>
         </div>
+
+        <!-- ข้อมูลเงิน -->
+        <div class="wallet-section">
+          <div class="wallet-icon">
+            <i class="fas fa-wallet"></i>
+          </div>
+          <div class="balance">
+            <div class="balance-label">ยอดเงินคงเหลือ</div>
+            <div class="balance-amount">{{ money() | currency }}</div>
+          </div>
+        </div>
+
+        <!-- ปุ่มเติมเงิน -->
+        <button class="topup-btn" (click)="addMoney()">
+          <i class="fas fa-plus-circle"></i>
+          เติมเงิน
+        </button>
       </div>
 
-      <!-- ℹ️ ข้อมูลผู้ใช้ -->
-      <div class="profile-info">
-        <div class="info-item">
-          <span class="label">Username:</span>
+      <!-- ℹ️ ส่วนขวา: ข้อมูลผู้ใช้ -->
+      <div class="profile-right">
+        <div class="profile-info">
+          <div class="info-item">
+            <span class="label">Username:</span>
 
-          <!-- แก้ไข username -->
-          <ng-container *ngIf="editingUsername(); else showUsername">
-            <input
-              type="text"
-              [(ngModel)]="usernameInput"
-              placeholder="ใส่ชื่อผู้ใช้ใหม่"
-            />
-            <button class="save-btn" (click)="saveUsername()">💾</button>
-            <button class="cancel-btn" (click)="toggleEditUsername()">❌</button>
-          </ng-container>
+            <!-- แก้ไข username -->
+            <ng-container *ngIf="editingUsername(); else showUsername">
+              <input
+                type="text"
+                [(ngModel)]="usernameInput"
+                placeholder="ใส่ชื่อผู้ใช้ใหม่"
+              />
+              <button class="save-btn" (click)="saveUsername()">💾</button>
+              <button class="cancel-btnss" (click)="toggleEditUsername()">
+                ❌
+              </button>
+            </ng-container>
 
-          <ng-template #showUsername>
-            <span class="value">{{ username() }}</span>
-            <i class="fas fa-pencil-alt edit-icon" (click)="toggleEditUsername()"></i>
-          </ng-template>
+            <ng-template #showUsername>
+              <span class="value">{{ username() }}</span>
+              <i
+                class="fas fa-pencil-alt edit-icon"
+                (click)="toggleEditUsername()"
+              ></i>
+            </ng-template>
+          </div>
+
+          <div class="info-item">
+            <span class="label">Email:</span>
+            <span class="value email-display">{{ email() }}</span>
+          </div>
         </div>
 
-        <div class="info-item">
-          <span class="label">Email:</span>
-          <!-- ✅ แสดงอีเมลเฉยๆ ไม่มีปุ่มแก้ไข -->
-          <span class="value email-display">{{ email() }}</span>
-        </div>
+        <!-- ประวัติการทำรายการ -->
+        <div class="transaction-history">
+          <h3 class="history-title">ประวัติการทำรายการ</h3>
 
-        <div class="history">
-          <h3>ประวัติทำรายการ</h3>
-          <p>ยังไม่มีประวัติการทำรายการ</p>
+          <!-- กำลังโหลด -->
+          <p *ngIf="loading()">กำลังโหลด...</p>
+
+          <!-- ไม่มีประวัติ -->
+          <p *ngIf="!loading() && history().length === 0" class="no-history">
+            ยังไม่มีประวัติการทำรายการ
+          </p>
+
+          <!-- รายการ history -->
+          <ul *ngIf="!loading() && history().length > 0" class="history-list">
+            <li *ngFor="let item of history()" class="history-item">
+              <div class="item-left">
+                <span
+                  class="type"
+                  [ngClass]="{'topup': item.type==='topup', 'purchase': item.type==='purchase'}"
+                >
+                  {{ item.type === 'topup' ? 'เติมเงิน' : 'ซื้อเกม' }}
+                </span>
+                <span class="note" *ngIf="item.note">({{ item.note }})</span>
+              </div>
+              <div class="item-right">
+                <span
+                  class="amount"
+                  [ngClass]="{'topup': item.type==='topup', 'purchase': item.type==='purchase'}"
+                >
+                  {{ item.amount | currency:'THB':'symbol':'1.0-0' }}
+                </span>
+                <span class="time"
+                  >{{ item.timestamp?.toDate() | date:'dd/MM/yyyy HH:mm'
+                  }}</span
+                >
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- 💬 Dialog เติมเงิน -->
+<div class="dialog-overlay" *ngIf="showDialog()">
+  <div class="dialog-box">
+    <h2 class="dialog-title">บริการเติมเงิน</h2>
+
+    <!-- ปุ่มเลือกจำนวนเงิน -->
+    <div class="amount-buttons">
+      <button
+        class="amount-btn"
+        [ngClass]="{ selected: selectedAmount() === 100 }"
+        (click)="selectAmount(100)"
+      >
+        100฿
+      </button>
+      <button
+        class="amount-btn"
+        [ngClass]="{ selected: selectedAmount() === 200 }"
+        (click)="selectAmount(200)"
+      >
+        200฿
+      </button>
+      <button
+        class="amount-btn"
+        [ngClass]="{ selected: selectedAmount() === 500 }"
+        (click)="selectAmount(500)"
+      >
+        500฿
+      </button>
+      <button
+        class="amount-btn"
+        [ngClass]="{ selected: selectedAmount() === 1000 }"
+        (click)="selectAmount(1000)"
+      >
+        1000฿
+      </button>
+      <button
+        class="amount-btn"
+        [ngClass]="{ selected: customAmount }"
+        (click)="selectAmount('custom')"
+      >
+        กำหนดเอง
+      </button>
+    </div>
+
+    <!-- ช่องกรอกจำนวนเงิน -->
+    <div class="amount-input">
+      <input
+        type="number"
+        [readonly]="!customAmount()"
+        placeholder="ระบุจำนวนเงิน"
+        [(ngModel)]="inputAmount"
+      />
+    </div>
+
+    <!-- ปุ่มยืนยันและยกเลิก -->
+    <div class="dialog-actions">
+      <button
+        class="confirm-btn"
+        (click)="confirmTopup()"
+        [disabled]="isProcessing"
+      >
+        <ng-container *ngIf="!isProcessing; else loading">
+          ยืนยัน
+        </ng-container>
+        <ng-template #loading>
+          <i class="fas fa-spinner fa-spin"></i> กำลังดำเนินการ...
+        </ng-template>
+      </button>
+
+      <button
+        class="cancel-btn-dialog"
+        (click)="closeDialog()"
+        [disabled]="isProcessing"
+      >
+        ยกเลิก
+      </button>
     </div>
   </div>
 </div>
